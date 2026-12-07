@@ -1,34 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Invite Ranking — event sign-up with referral leaderboard
 
-## Getting Started
+Frontend for a tech event landing page where attendees sign up, get a personal invite link and climb a referral ranking. Built during Rocketseat's NLW (Next Level Week) event.
 
-First, run the development server:
+## Features
+
+- Sign-up form with schema validation
+- Personal invite link with copy button
+- Stats for each subscriber: link clicks, accepted invites and ranking position
+- Referral leaderboard
+
+## Stack
+
+- **Next.js 15** (App Router) · **React 19** · **TypeScript**
+- **React Hook Form** + **Zod** for form validation
+- **Orval**: generates the typed API client (`src/http/api.ts`) from the backend's OpenAPI spec
+- **Tailwind CSS 4** · **Biome** for linting and formatting
+
+## Running locally
+
+This repository is the web client only. It expects the event API running at `http://localhost:3333`.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npx orval        # regenerate the API client from http://localhost:3333/docs/json
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/app/(home)                  landing page and sign-up form
+src/app/invite/[subscriberId]   invite link, stats and ranking
+src/components                  button, input and icon button
+src/http/api.ts                 generated API client
+```
